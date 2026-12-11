@@ -1,10 +1,10 @@
-    <nav class="navbar navbar-light bg-light">
+    <nav class="site-nav" aria-label="Үндсэн цэс">
         <div class="container">
-            <a class="navbar-brand" href="{% url 'home' %}">Миний дэлгүүр</a>
-            <div class="navbar-nav flex-row flex-wrap gap-3">
-                <a class="nav-link" href="{% url 'home' %}">Эхлэл</a>
-                <a class="nav-link" href="{% url 'home' %}#products">Бүтээгдэхүүн</a>
-                <a class="nav-link" href="{% url 'about' %}">Бидний тухай</a>
+            <a class="site-name" href="{% url 'home' %}">Миний дэлгүүр</a>
+            <div class="site-links">
+                <a href="{% url 'home' %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>Эхлэл</a>
+                <a href="{% url 'home' %}#products">Бүтээгдэхүүн</a>
+                <a href="{% url 'about' %}"{% if request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %}>Бидний тухай</a>
             </div>
         </div>
     </nav>

@@ -2,46 +2,49 @@
 {% load static %}
 
 {% block content %}
-    <header class="bg-dark text-white text-center py-5">
-        <div class="container my-5">
-            <h1 class="display-4 fw-bolder mb-0">Дэлгүүрт тавтай морил!</h1>
+    <header class="hero">
+        <div class="container">
+            <div>
+                <h1>Дэлгүүрт тавтай морил!</h1>
+                <p>Гар утас, компьютерын үнэ, мэдээллийг нэг дороос хараарай.</p>
+                <a class="button" href="#products">Бүтээгдэхүүн үзэх</a>
+            </div>
+            <img src="{% static 'store/iphone-17-pro.webp' %}" alt="" width="640" height="640">
         </div>
     </header>
 
-    <main class="container py-5" id="products">
-        <section aria-label="Бүтээгдэхүүн">
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
-                {% for product in products %}
-                    <article class="col">
-                        <div class="card h-100">
-                            {% if product.is_sale and product.sale_price != None %}
-                                <span class="badge bg-danger position-absolute top-0 end-0 m-2">Хямдарсан</span>
-                            {% endif %}
-                            {% if product.image %}
-                                <img class="img-fluid d-block mx-auto" src="{{ product.image.url }}" alt="{{ product.name }}" width="240" height="240" style="aspect-ratio: 1; object-fit: contain" loading="lazy">
-                            {% elif product.catalog_image %}
-                                <img class="img-fluid d-block mx-auto" src="{% static product.catalog_image %}" alt="{{ product.name }}" width="240" height="240" style="aspect-ratio: 1; object-fit: contain" loading="lazy">
-                            {% endif %}
-                            <div class="card-body p-4 text-center">
-                                <h3 class="h5 card-title">{{ product.name }}</h3>
-                                <p class="card-text">{{ product.category.name }} ·
-                                    {% if product.is_sale and product.sale_price != None %}
-                                        <s class="text-muted">{{ product.price|floatformat:'-2g' }} ₮</s>
-                                        <strong>{{ product.sale_price|floatformat:'-2g' }} ₮</strong>
-                                    {% else %}
-                                        {{ product.price|floatformat:'-2g' }} ₮
-                                    {% endif %}
-                                </p>
-                                {% if product.description %}
-                                    <p class="card-text">{{ product.description }}</p>
-                                {% endif %}
-                            </div>
-                        </div>
-                    </article>
-                {% empty %}
-                    <p class="col">Одоогоор бүртгэгдсэн бүтээгдэхүүн алга.</p>
-                {% endfor %}
-            </div>
-        </section>
+    <main class="container products" id="products">
+        <h2>Бүтээгдэхүүн</h2>
+        <div class="product-grid">
+            {% for product in products %}
+                <article class="product">
+                    <div class="product-photo">
+                        {% if product.is_sale and product.sale_price != None %}
+                            <span class="sale-label">Хямдарсан</span>
+                        {% endif %}
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+                        {% elif product.catalog_image %}
+                            <img src="{% static product.catalog_image %}" alt="{{ product.name }}" width="640" height="640" loading="lazy">
+                        {% endif %}
+                    </div>
+                    <p class="product-category">{{ product.category.name }}</p>
+                    <h3>{{ product.name }}</h3>
+                    <p class="product-price">
+                        {% if product.is_sale and product.sale_price != None %}
+                            {{ product.sale_price|floatformat:'-2g' }} ₮
+                            <s>{{ product.price|floatformat:'-2g' }} ₮</s>
+                        {% else %}
+                            {{ product.price|floatformat:'-2g' }} ₮
+                        {% endif %}
+                    </p>
+                    {% if product.description %}
+                        <p class="product-description">{{ product.description }}</p>
+                    {% endif %}
+                </article>
+            {% empty %}
+                <p>Одоогоор бүртгэгдсэн бүтээгдэхүүн алга.</p>
+            {% endfor %}
+        </div>
     </main>
 {% endblock %}
