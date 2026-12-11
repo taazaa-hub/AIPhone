@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib import admin
 
-from .models import Category, Customer, Order, Product
+from .models import Category, Customer, Order, Product, ProductColor
 
 
 class CustomerAdminForm(forms.ModelForm):
@@ -36,5 +36,25 @@ class CustomerAdmin(admin.ModelAdmin):
 
 admin.site.register(Category)
 admin.site.register(Customer, CustomerAdmin)
-admin.site.register(Order)
-admin.site.register(Product)
+
+
+@admin.register(Order)
+class OrderAdmin(admin.ModelAdmin):
+    list_display = (
+        "id", "product", "color", "quantity", "total", "customer", "phone", "address", "status", "order_date",
+    )
+    list_editable = ("status",)
+    list_filter = ("status", "order_date")
+    list_select_related = ("product", "customer")
+    search_fields = ("customer__email", "phone", "address", "product__name")
+    ordering = ("-order_date",)
+
+
+class ProductColorInline(admin.TabularInline):
+    model = ProductColor
+    extra = 1
+
+
+@admin.register(Product)
+class ProductAdmin(admin.ModelAdmin):
+    inlines = (ProductColorInline,)

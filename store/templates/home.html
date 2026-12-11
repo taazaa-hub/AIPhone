@@ -6,7 +6,7 @@
         <div class="container">
             <div>
                 <h1>Дэлгүүрт тавтай морил!</h1>
-                <p>Гар утас, компьютерын үнэ, мэдээллийг нэг дороос хараарай.</p>
+                <p>Гар утас, компьютерын үнэ, мэдээллийг нэг дороос худалдаж аваарай.</p>
                 <a class="button" href="#products">Бүтээгдэхүүн үзэх</a>
             </div>
             <img src="{% static 'store/iphone-17-pro.webp' %}" alt="" width="640" height="640">
@@ -19,7 +19,7 @@
             {% for product in products %}
                 <article class="product">
                     <div class="product-photo">
-                        {% if product.is_sale and product.sale_price != None %}
+                        {% if product.on_sale %}
                             <span class="sale-label">Хямдарсан</span>
                         {% endif %}
                         {% if product.image %}
@@ -31,16 +31,24 @@
                     <p class="product-category">{{ product.category.name }}</p>
                     <h3>{{ product.name }}</h3>
                     <p class="product-price">
-                        {% if product.is_sale and product.sale_price != None %}
+                        {% if product.on_sale %}
                             {{ product.sale_price|floatformat:'-2g' }} ₮
                             <s>{{ product.price|floatformat:'-2g' }} ₮</s>
                         {% else %}
                             {{ product.price|floatformat:'-2g' }} ₮
                         {% endif %}
                     </p>
+                    {% if product.colors.all %}
+                        <ul class="product-colors" aria-label="Өнгө">
+                            {% for color in product.colors.all %}
+                                <li class="swatch" style="background: {{ color.code }}" title="{{ color.name }}"><span class="visually-hidden">{{ color.name }}</span></li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
                     {% if product.description %}
                         <p class="product-description">{{ product.description }}</p>
                     {% endif %}
+                    <a class="button product-buy" href="{% url 'order_create' product.pk %}" aria-label="{{ product.name }} – худалдан авах">Худалдан авах</a>
                 </article>
             {% empty %}
                 <p>Одоогоор бүртгэгдсэн бүтээгдэхүүн алга.</p>

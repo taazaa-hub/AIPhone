@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+
+{% block title %}Миний захиалга{% endblock %}
+
+{% block content %}
+    <main class="container orders">
+        <h1>Миний захиалга</h1>
+        {% for message in messages %}
+            <p class="notice" role="status">{{ message }}</p>
+        {% endfor %}
+        {% if orders %}
+            <ul class="order-list">
+                {% for order in orders %}
+                    <li>
+                        <div>
+                            <h2>{{ order.product.name }}</h2>
+                            {% if order.color %}<p>Өнгө: {{ order.color }}</p>{% endif %}
+                            <p>№{{ order.pk }}, {{ order.order_date|date:"Y-m-d H:i" }}</p>
+                            <p>{{ order.address }}, {{ order.phone }}</p>
+                        </div>
+                        <div class="order-sum">
+                            {% if order.total != None %}<strong>{{ order.total|floatformat:'-2g' }} ₮</strong>{% endif %}
+                            <p>{{ order.quantity }} ширхэг</p>
+                            <p>{% if order.status %}Биелсэн{% else %}Хүлээгдэж байна{% endif %}</p>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Та одоогоор захиалга өгөөгүй байна.</p>
+            <a class="button" href="{% url 'home' %}#products">Бүтээгдэхүүн үзэх</a>
+        {% endif %}
+    </main>
+{% endblock %}

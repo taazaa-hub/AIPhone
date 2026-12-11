@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% load i18n l10n static %}
+
+{% block title %}Захиалга өгөх{% endblock %}
+
+{% block content %}
+    <main class="container order">
+        <section class="order-product" aria-label="Сонгосон бүтээгдэхүүн">
+            <div class="product-photo">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="">
+                {% elif product.catalog_image %}
+                    <img src="{% static product.catalog_image %}" alt="" width="640" height="640">
+                {% endif %}
+            </div>
+            <p class="product-category">{{ product.category.name }}</p>
+            <h2>{{ product.name }}</h2>
+            <p class="product-price">{% language "en" %}{{ product.current_price|floatformat:'-2g' }}{% endlanguage %} ₮</p>
+        </section>
+        <section class="order-details">
+            <h1>Захиалга өгөх</h1>
+            <form method="post">
+                {% include "form_fields.html" %}
+                <p class="order-total" data-price="{{ product.current_price|unlocalize }}" hidden>
+                    Нийт дүн <strong></strong>
+                </p>
+                <p class="form-help">Онлайн төлбөр авахгүй. Бид таны утсаар холбогдож захиалгыг баталгаажуулна.</p>
+                <button class="button" type="submit">Захиалах</button>
+            </form>
+        </section>
+    </main>
+    <script>
+        const total = document.querySelector(".order-total");
+        const quantity = document.querySelector("[name=quantity]");
+        function showTotal() {
+            const count = Number(quantity.value);
+            total.hidden = !quantity.value || !quantity.checkValidity();
+            total.querySelector("strong").textContent =
+                (count * Number(total.dataset.price)).toLocaleString("en-US") + " ₮";
+        }
+        quantity.addEventListener("input", showTotal);
+        showTotal();
+    </script>
+{% endblock %}

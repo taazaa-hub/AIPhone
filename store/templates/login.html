@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block title %}Нэвтрэх{% endblock %}
+
+{% block content %}
+    <main class="container">
+        <div class="account">
+            <h1>Нэвтрэх</h1>
+            <form method="post">
+                {% include "form_fields.html" %}
+                <input type="hidden" name="next" value="{{ next }}">
+                <button class="button" type="submit">Нэвтрэх</button>
+            </form>
+            <p class="account-switch">Бүртгэлгүй юу? <a href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Бүртгүүлэх</a></p>
+        </div>
+    </main>
+{% endblock %}
