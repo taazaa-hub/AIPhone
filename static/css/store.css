@@ -270,34 +270,6 @@ button:focus-visible {
     font-size: 1.125rem;
 }
 
-.about .photo-credits {
-    margin-top: 56px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-    color: var(--ink-soft);
-    font-size: 0.875rem;
-}
-
-.photo-credits h2 {
-    margin: 0 0 10px;
-    font-size: 1rem;
-    font-weight: 600;
-}
-
-.about .photo-credits p {
-    margin: 0 0 8px;
-    font-size: inherit;
-}
-
-.photo-credits ul {
-    margin: 0;
-    padding-left: 18px;
-}
-
-.photo-credits a {
-    color: inherit;
-}
-
 /* Login and registration */
 .account {
     max-width: 440px;

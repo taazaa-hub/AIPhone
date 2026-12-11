@@ -15,7 +15,6 @@
                     </form>
                 {% else %}
                     <a href="{% url 'login' %}"{% if request.resolver_match.url_name == 'login' %} aria-current="page"{% endif %}>Нэвтрэх</a>
-                    <a href="{% url 'register' %}"{% if request.resolver_match.url_name == 'register' %} aria-current="page"{% endif %}>Бүртгүүлэх</a>
                 {% endif %}
             </div>
         </div>
